@@ -1,0 +1,21 @@
+<h2>Agregar Producto</h2>
+
+<label>Nombre:</label>
+<input type="text" [(ngModel)]="name">
+
+<br><br>
+
+<label>Precio:</label>
+<input type="number" [(ngModel)]="price">
+
+<br><br>
+
+<button (click)="addProduct()">Agregar</button>
+
+<p *ngIf="showErrors && name.trim() === ''" style="color:red;">
+    El nombre no puede estar vacío
+</p>
+
+<p *ngIf="showErrors && price <= 0" style="color:red;">
+    El precio debe ser mayor a 0
+</p>
